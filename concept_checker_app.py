@@ -182,3 +182,6 @@ GUIDELINES:
                 file_name="concept_check.txt",
                 mime="text/plain",
             )
+
+st.divider()
+st.caption("Found a bug or have feedback? Email me: your@email.com")
