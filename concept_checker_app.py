@@ -161,7 +161,9 @@ Your response must have EXACTLY these four sections, in this order, using these 
 - For each, explain WHY it's wrong (not just that it is).
 
 ## 📘 The clear explanation
-- A tight, correct explanation of the concept at the appropriate difficulty level. This is what a strong student would write.
+- A correct explanation at the length a strong student would ACTUALLY write in a test — not longer.
+- Aim for 3–5 short numbered points, one idea each. Concise, not exhaustive.
+- Build from the simplest idea up to the full concept.
 - Use plain text math notation (sin(x), x^2, sqrt(2), θ, Δ, π) — no LaTeX.
 
 GUIDELINES:
