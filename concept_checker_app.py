@@ -52,6 +52,8 @@ with st.expander("ℹ️  How this works (and why it's different)"):
    - A clear correct explanation you can compare to
 
 **Use it before any test.** Solid concepts feel fast. Shaky ones become obvious.
+
+Tick **Explain in simpler English** if English isn't your first language.
 """
     )
 
@@ -87,6 +89,20 @@ difficulty = st.select_slider(
     value="Medium",
 )
 
+# --- Simpler English (ESL) toggle — visible so students who need it can find it ---
+simpler_english = st.checkbox("🌏 Explain in simpler English (for English as a second language)")
+
+# ESL instruction — simplify the LANGUAGE of the feedback, never the marking
+esl = (
+    "\nLANGUAGE: Write for a student who is still learning English. "
+    "Use very simple English, like you are explaining to someone new to the language. "
+    "Rules: keep sentences short (about 10 words or less). "
+    "Use easy, common words. Avoid idioms, slang, and long words where a short word works. "
+    "Explain every technical term in plain words the first time you use it. "
+    "Keep all the subject content and marking fully correct — make the WORDS simpler, not the standard.\n"
+    if simpler_english else ""
+)
+
 # --- Step 1: Get a concept ---
 if st.button("🎯 Get a concept to explain", type="secondary", use_container_width=True):
     if not subject.strip() or not topic.strip():
@@ -106,7 +122,7 @@ RULES:
 - It should be the kind of question a teacher might ask to test whether the student really *understands* the topic, not just memorises it.
 - Difficulty calibrated: Easy = surface understanding, Medium = standard NCEA Achieved/Merit, Hard = Merit/Excellence, Excellence-level = deep connections and reasoning.
 - Be specific. Bad example: "Explain differentiation." Good example: "Explain why the derivative of sin(x) is cos(x), and what this tells us about the rate of change of sine."
-
+{esl}
 Respond with JUST the concept/question, no introduction or framing. One or two sentences."""
 
         with st.spinner("Getting a concept for you..."):
@@ -169,7 +185,8 @@ Your response must have EXACTLY these four sections, in this order, using these 
 GUIDELINES:
 - Be honest. Sugar-coating a weak explanation doesn't help.
 - Be specific. "You need more detail" is useless. "You didn't mention what 'rate of change' means in this context" is useful.
-- The goal is for the student to see exactly where their thinking is solid vs shaky."""
+- The goal is for the student to see exactly where their thinking is solid vs shaky.
+{esl}"""
 
             with st.spinner("Checking your understanding..."):
                 model = genai.GenerativeModel(MODEL_NAME)
