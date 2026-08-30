@@ -54,6 +54,8 @@ with st.expander("ℹ️  How this works (and why it's different)"):
 **Use it before any test.** Solid concepts feel fast. Shaky ones become obvious.
 
 Tick **Explain in simpler English** if English isn't your first language.
+
+**Remember:** AI can make mistakes. This feedback is a guide, not an official grade — check anything important with your teacher.
 """
     )
 
@@ -194,6 +196,8 @@ GUIDELINES:
 
             st.divider()
             st.markdown(response.text)
+            # --- Trust signal: always-on reminder under every result ---
+            st.caption("⚠️ AI can make mistakes. This is a guide, not an official grade — check important things with your teacher.")
 
             st.download_button(
                 label="📥 Download feedback as .txt",
